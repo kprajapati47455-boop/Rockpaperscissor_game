@@ -1,0 +1,66 @@
+ .heading{
+    color: white;
+    background-color: black;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+ }
+ .choise{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin: 2rem;
+    gap: 3rem;
+ }
+ 
+ .rock-img,.paper-img,.sciesser-img{
+    height: 160px;
+    width: 160px;
+    
+   
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+ }
+ .rock-img:hover,.paper-img:hover,.sciesser-img:hover{
+    background-color: black;
+    
+ }
+  
+ .rock,.paper,.sciesser{
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+ }
+ .result {
+    display: flex;
+    font-weight: bold;
+    font-size: 3rem;
+    color: black;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin:0
+ }
+ .p-div{
+    color: white;
+   
+    
+    justify-content: center;
+    text-align: center;
+    padding:5px;
+    font-size: larger;
+    
+    
+   
+ }
+ .p-msg{
+    display: inline;
+     background-color: black;
+     padding: 0.7rem;
+     border-radius: 5px;
+ }
+
+    
