@@ -1,72 +1,65 @@
-let userscore = 0;
-let compscore = 0;
-const choices = document.querySelectorAll(".rock-img, .paper-img, .sciesser-img");
-const getcompchoise = () => {
-    //rock,paper scissers
-    const option = ["rock", "paper", "scisser",];
-    const randidx = Math.floor(Math.random() * 3);
-    return option[randidx];
-}
+const baseurl = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
+const dropdowns = document.querySelectorAll(".dropdown select");
+const btn = document.querySelector("form button");
+const fromcurr = document.querySelector(".From select");
+const tocurr = document.querySelector(".To select");
+const msg = document.querySelector(".msg");
 
-const usersScorepara=document.querySelector("#user-score");
-const compsScorepara=document.querySelector("#comp-score");
-const msg = document.querySelector(".p-msg");
-const showwinner = (userwin, userchoise, compchoise) => {
-    if (userwin) {
-        userscore++;
-        usersScorepara.innerText=userscore;
-         
-        msg.innerText = `You wins ! ${userchoise} beats ${compchoise}`;
-        msg.style.backgroundColor = "green";
-    }
-    else {
-        compscore++;
-        compsScorepara.innerText=compscore;
-        
-        msg.innerText = `you loss! ${compchoise} beats ${userchoise}`;
-        msg.style.backgroundColor = "red";
-    }
 
-}
-const Drawgame = () => {
+  const updatechangerate=async()=>{
+ let amount = document.querySelector(".amount input");
+   let amtvalue = amount.value;
+   if (amtvalue === "" || amtvalue < 1) {
+      amtvalue = 1;
+      amount.value = "1";
+  }
+   const url = `${baseurl}/${fromcurr.value.toLowerCase()}.json`;
+   let responce = await fetch(url);
+   let data = await responce.json();
+   let rate = data[fromcurr.value.toLowerCase()][tocurr.value.toLowerCase()];
    
-    msg.innerText = "game was draw,play again";
-    msg.style.backgroundColor = "black"
+
+   let finalamount = (amtvalue * rate).toFixed(2);
+   msg.innerText = `${amtvalue} ${fromcurr.value} = ${finalamount} ${tocurr.value}`;
+   
 }
 
-const playgame = (userchoise) => {
-     
-    //genrate computer choise
-    const compchoise = getcompchoise();
-     
+for (let select of dropdowns) {
+   for (currcode in country_codelist) {
 
-    if (userchoise === compchoise) {
-        //draw game
-        Drawgame();
-
-    }
-    else {
-        let userwin = true;
-        if (userchoise === "rock") {
-            //scisser,paper
-            userwin = compchoise === "paper" ? false : true;
-        }
-        else if (userchoise === "paper") {
-            //rock,scisser
-            userwin = compchoise === "scissors" ? false : true;
-        } else {
-            //rock,paper
-            compchoise === "rock" ? false : true;
-        }
-        showwinner(userwin,userchoise,compchoise);
-    }
-
+      let newoption = document.createElement("option");
+      newoption.innerText = currcode;
+      newoption.value = currcode;
+      if (select.name == "from" && currcode == "USD") {
+         newoption.selected = "selected";
+      }
+      else if (select.name == "to" && currcode == "INR") {
+         newoption.selected = "selected";
+      }
+      select.append(newoption);
+   }
+   select.addEventListener("change", (evt) => {
+      updateFlag(evt.target);
+   });
 }
-choices.forEach((choise) => {
+const updateFlag = (element) => {
+    
+   let currcode = element.value;
+   let contrycode = country_codelist[currcode];
+   let newsrc = `https://flagsapi.com/${contrycode}/flat/64.png`;
+   let img = element.parentElement.querySelector("img");
+   img.src = newsrc;
+};
+btn.addEventListener("click", (evt) => {
+   evt.preventDefault();
+  
+updatechangerate();
+   
 
-    choise.addEventListener("click", () => {
-        const userchoise = choise.id;
-        playgame(userchoise);
-    })
+  
 
-});
+})
+window.addEventListener("load",()=>{
+
+updatechangerate();
+})
